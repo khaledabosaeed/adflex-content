@@ -12,6 +12,7 @@ mkdir -p ../../renders
 bash ../../../../../tools/fetch_media.sh media.tsv
 # A build that arranges its music from a raw track does it here (make_music.sh skips itself when up to date).
 [ -f make_music.sh ] && bash make_music.sh
+[ -f make_slowmo.sh ] && bash make_slowmo.sh
 # GPU everywhere it's possible on this machine (RTX 3060, measured on alfa-hero, 96 frames):
 #  - drawing: Chrome on Vulkan, 4 tabs = 44 s CPU (angle-egl x8 was 87 s, same wall time). GL=angle-egl / swangle to fall back.
 #  - encoding: NVENC H.264 = 5 s CPU (x264 was ~37 s). NVENC=0 falls back to x264.

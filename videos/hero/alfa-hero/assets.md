@@ -20,6 +20,7 @@ Add the full URL of every asset as soon as it's generated. Mark rejected assets 
 | A1 Leen sprints the VOLT rooftop (v11) | gpt-image-2-6-sunburst / 70 (refs: S0a character, V1 style) | https://cdn-dev.adflex.ai/ai-content/images/a0e9a044-79b4-4f33-9738-0fbb84bcfa3a.jpg | Side-on, she runs right toward the gap. op `4dab6f71-7405-4c21-a7a5-e586956962b1` |
 | A2 Leen on the ropes, KNOCKOUT ring (v11) | gpt-image-2-6-sunburst / 70 (refs: S0a, V2 style) | https://cdn-dev.adflex.ai/ai-content/images/1cbf1bc8-441b-4262-b59b-62e170bf7875.jpg | Braided boxer's punch incoming, Leen guarding on the ropes. op `50b8cc76-3a39-4ce2-a934-0dc49c4711a7` |
 | A3 Leen rides the DUNE crest (v11) | gpt-image-2-6-sunburst / 70 (refs: S0a, V3 style) | https://cdn-dev.adflex.ai/ai-content/images/981bba4e-da60-4b70-96ba-e27c0ea3da2a.jpg | White bike, open-face helmet, curls out. op `b4459e70-4546-4b9c-89d7-5e0e49345d37` |
+| A3b cover photo: A3 with the helmet off, suit top tied at the waist, black tank top (2026-11-24) | gpt-image-2-6-sunburst edit / 70 (ref: A3) | https://cdn-dev.adflex.ai/ai-content/images/1d3ac2af-1bff-4264-98c6-5fb116a25d8d.jpg | Used by Cover.tsx (covers v4). op `fb5dae3a-0ad2-48c8-91ce-f841098298c0` |
 
 ## Clips
 | Shot | Model / cost | Link | Notes |

@@ -28,7 +28,7 @@ tools/                  reusable scripts (fetch_media.sh, talking-head-reel, ...
 ```
 
 ## Videos
-Status as of 2026-11-15.
+Status as of 2026-11-20.
 
 ### Ads (`videos/ad/`)
 | Slug | Video | Format | Status |
@@ -53,7 +53,8 @@ Status as of 2026-11-15.
 | [diner-hero](videos/hero/diner-hero/brief.md) | "Al's Diner" hero | 16:9 + social | Superseded by Bloom |
 | [genjutsu-promo](videos/hero/genjutsu-promo/brief.md) | Genjutsu swap tool promo | 20 s, 16:9 | Final |
 | [workflow-hero](videos/hero/workflow-hero/brief.md) | "Workflow × ALFA" hero: one sentence to ALFA builds and runs a real workflow | 21.8 s, 16:9, loop with music + SFX | v18 (final quality: ProRes master, new music + SFX, upscaled story) rendered, awaiting review |
-| [alfa-hero](videos/hero/alfa-hero/brief.md) | "The bored trip": bored at her desk, Leen asks ALFA to take her somewhere wild and tours the rooftops, a boxing ring and the desert, prompting her way out of each jam until ALFA takes her home | 16 s, 16:9, silent loop | v20 cut with music, SFX on every transition + end card, v18 silent for the site (script v15: no brands, she goes into her screen, Leen carries every transition) |
+| [alfa-hero](videos/hero/alfa-hero/brief.md) | "The bored trip": bored at her desk, Leen asks ALFA to take her somewhere wild and tours the rooftops, a boxing ring and the desert, prompting her way out of each jam until ALFA takes her home | 16 s, 16:9, silent loop | v27 cut (ring-fight hook, rewind transition to the start, tightened, 30.3 s), v26 cut (the ring fight as a hook up front, 31.5 s), v25 cut (longer shots, the ring as one take, hits on every punch, slow-motion fall, 27.47 s), v20 cut with music, SFX on every transition + end card, v18 silent for the site (script v15: no brands, she goes into her screen, Leen carries every transition) |
+| [astra-mcp-hero](videos/hero/astra-mcp-hero/brief.md) | "AdFlex MCP × GPT-6.2 Astra": Sama asks ChatGPT for a white horse in the desert, and her prompt builds the scene, then the film, ads and posts | ~18.5 s, 16:9, silent loop | Animatic v1 (placeholders, no credits) awaiting review |
 
 **Nothing has been published.** Some posts exist as drafts only.
 

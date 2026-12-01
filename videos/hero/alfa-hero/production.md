@@ -245,6 +245,9 @@ Never schedule or publish a post while recording unless the team explicitly asks
 | Edit | Remotion (`templates/remotion-video/setup.sh`) | free |
 
 ## Current cut
+- **Landing strip card** (2026-11-25, «اعمل نسخة للي هان ومن غير هوامش بيضا», the «What will you create today?» strip): `renders/web/alfa-strip-card.webm`, 480×520 VP9 (520 kbps two-pass, silent like mcp-card), 30.3 s, 1.9 MB. The other strip cards letterbox a 16:9 film with blurred bands; this one fills the card. Composition `AlfaHeroCard` (`src/Card.tsx`): v27 through a 998×1080 window that follows the action (smooth inside a shot, jumps only on cuts) and keeps each jam bubble and her face in frame; in card mode (`CardCtx`) the ALFA title shrinks to 0.62 and the end card to 0.8 so they fit. `COMP=AlfaHeroCard bash render.sh card-v2`, then `bash build/strip_card.sh`. In the FE as `public/videos/landing/alfa-card.webm`, first entry in `src/data/landing-features.ts` (label `landing.features.feat_alfa`, description `landing.hero.desc_alfa`, href `/user/alfa`).
+- **Hero card fix** (2026-11-25, «الفيديو مش شغال»): the first hero card was full range (`color_range=pc`, from the Remotion master) and did not play in the team's Chrome (it played in headless Chrome). `build/web_card.sh` now writes TV range with the bt601 matrix, like the cards that play; re-encoded and copied over.
+- **Landing hero card** (2026-11-25, «ضيفو في الريبو تبعت الديف وتحطو كارد هيرو بامتداد ويب»): `renders/web/alfa-hero-card.webm` from **v27**, 900×600 VP9 (1.2 Mbps two-pass) + Opus 96k, 30.3 s, 4.9 MB, −13.1 LUFS. The carousel cards are 3:2 with `object-cover`, so the file is cropped here: centre 1620×1080 window, except the title shot (4.08–6.83 s) where it sits at the left edge so the whole ALFA title and her face fit (switches only on cuts). `bash build/web_card.sh`. Added to the FE (`adflex`, branch `dev`, not committed) as `public/videos/landing/alfa-hero.webm`, first entry in `src/data/landing-hero.ts` (name ALFA, href `/user/alfa`), with `landing.hero.desc_alfa` in en/ar `translation.json` and the split namespaces.
 - **Web files, with sound** (2026-11-18, «يعمي اعمل صوت للفيديو وضيفه»): remade from **v19** (music + SFX): the MP4s carry the AAC track (copied), the WebMs Opus 128k; −14.1 LUFS, true peak −1.7 dBFS in all four. 1080: 7.2 MB mp4 / 6.5 MB webm; 720: 3.6 / 3.2 MB. `WEBM=1 bash tools/web_hero.sh renders/alfa-hero-v19.mp4 alfa-hero` (`SILENT=1` for silent files). Browsers only autoplay muted, so the page keeps `muted` and needs an unmute button for the sound.
 - **Web audio file** (2026-11-19, «اعمل ملف صوت وضيفه هان»): `renders/web/alfa-hero-web-audio.m4a` (AAC copied from v19, 18.166 s = the video, 440 KB) and `alfa-hero-web-audio.mp3` (192k, 428 KB; MP3 adds ~10 ms of encoder padding, so loop the m4a for sync). −14.1 LUFS. Made by `tools/web_hero.sh` too.
 - *Earlier web files* (from silent v18, «اعمل الفيدو للويب»): `renders/web/alfa-hero-web-1080.mp4` (H.264, 3 Mbps, 6.8 MB), `alfa-hero-web-720.mp4` (1.4 Mbps, 3.2 MB, phones), `alfa-hero-web-poster.jpg` / `-poster-720.jpg` (frame 0). No audio track. SSIM 0.986 vs the master. Made with `bash tools/web_hero.sh renders/alfa-hero-v18.mp4 alfa-hero` (all on NVENC). Plus WebM (VP9, two-pass, on the CPU: «اشتغلوة ع المعالج» after checking that neither GPU can encode VP9/AV1): `alfa-hero-web-1080.webm` (6.2 MB) and `-720.webm` (2.9 MB), `WEBM=1 bash tools/web_hero.sh …`. Embed: `<video autoplay muted loop playsinline preload="auto" poster="alfa-hero-web-poster.jpg"><source src="alfa-hero-web-720.webm" type="video/webm" media="(max-width: 768px)"><source src="alfa-hero-web-720.mp4" type="video/mp4" media="(max-width: 768px)"><source src="alfa-hero-web-1080.webm" type="video/webm"><source src="alfa-hero-web-1080.mp4" type="video/mp4"></video>` (note: `media` on `<source>` is honoured by current Chrome, Safari and Firefox; otherwise pick the file in JS).
@@ -261,6 +264,68 @@ Never schedule or publish a post while recording unless the team explicitly asks
   - sparkle as the sand becomes her office (14.25 s), slam as she drops into the chair (14.5 s; mostly masked by a loud beat in the bed)
   - −13.7 LUFS, −1.7 dBTP
   - Built as audio only (`npx remotion render … --codec=wav`), limited like `render.sh`, and muxed onto v19. Web files in `renders/web/` remade from v20.
+- **v21** (2026-11-23), rejected: the body slowed to 3/4 speed through a time map. Team: «انت بطأت الفيديو انا بدي اللقطة نفسها تصير اطول شوية ثانية مثلا». Code removed; the render stays in `renders/`.
+- **v22** (2026-11-23): `renders/alfa-hero-v22.mp4`, 23.65 s. Each shot is about 1 s longer, using footage v20 left unused, with no slow motion (`HeroV22.tsx`, composition `AlfaHeroV22`):
+  - B1 +1.0 s: the sigh at 1.6× and the typing at about 1×.
+  - VOLT +1.0 s: the run-up from 1.29 s at 1.2× (it also starts earlier inside her screen).
+  - KNOCKOUT +1.0 s: from 2.0 s, her guard up on the ropes, then the hook.
+  - DUNE +1.0 s: from 0.9 s, lower on the climb.
+  - T1, T2 and T3 run near 1× instead of about 1.5× (+0.45, +0.45 and +0.6 s).
+  - The title, the screen prompt, T5 and the end card keep their timing.
+  - Every v20 beat (jams, T5, cues, end card) is carried over by `M()`, which maps it to the same source frame. A whoosh or the riser is placed by its peak.
+  - Bed: `trip-bed-v22.wav` (`make_music.sh`). The drop lands on T5 at 5.0 s and plays twice in full, then the tail runs from 21.0 s; the loop groove ends on frame 0.
+  - −13.6 LUFS, −1.8 dBFS peak. Render: `COMP=AlfaHeroV22 bash render.sh v22`.
+- **v23** (2026-11-23): `renders/alfa-hero-v23.mp4`, 25.8 s. Team on v22: «انت اضفت بس فيديو الرمل لقطة اقدم بدي للتانيني كمان». VOLT and KNOCKOUT now start much earlier in their clips, like DUNE (same `HeroV22.tsx`, edited in place; v22's numbers are in its version note above):
+  - VOLT runs from the start of her run, at 0.33 s instead of 1.29, at 1.2×: +0.8 s more than v22. While she is pulled into her screen, the clip there holds its first frame.
+  - KNOCKOUT runs from the clip's first frame, at 0.0 s instead of 2.0, at 1.4×: the jabs on her guard on the ropes, then the hook. That is +1.35 s more than v22.
+  - Bed: the drop's last bar plays once more (out 21–23 s), so the tail still lands on a bar line, at 23.0 s.
+  - −13.5 LUFS, −1.8 dBFS peak. Render: `COMP=AlfaHeroV22 bash render.sh v23`.
+- **v24** (2026-11-23): `renders/alfa-hero-v24.mp4`, 26.55 s. Team on v23: «لقطة الحلبة مبين انها مقصوصة كمان», «زيد اصوات عالضربات».
+  - **The ring is one take.** T1 keeps running after she lands on the ropes: its own wide take, with the opponent coming in and two jabs on her guard, to 4.75 s at 1.2×. It then match-cuts into KNOCKOUT at 2.0 s, the same cocked hook from almost the same angle, with no landing zoom. KNOCKOUT plays 2.0 → 4.0 s at 1.44× into the jam.
+  - **A hit on every punch, on its contact frame:** `gen-slam` (it peaks 11 ms in), placed by source frame with `srcAt()`.
+    - jab 1: 0.4 at 1.25×
+    - jab 2: 0.45 at 1.18×
+    - the hook knocking her guard aside: 0.55 at 1.1×
+    - the hook landing: 0.85, with `gen-boom` 0.35 under it. This replaces the v20 hook slam, which fell 0.2 s late on the new frames.
+  - Bed: the drop plays out 5–13 and 13–21 s, then its second half again from 21–25 s. The tail's hit lands at 25.0 s, as ALFA lands on the end card (24.55 s).
+  - −13.2 LUFS, −1.8 dBFS peak. Render: `COMP=AlfaHeroV22 bash render.sh v24`.
+- **v25** (2026-11-23): `renders/alfa-hero-v25.mp4`, 27.47 s. Team: «اخر لقطة لما تقع عن الفزبة بدي ياها تكون اطول شوية مثلا ثانية».
+  - T3 has only 0.35–1.05 s of her in the air, so that stretch now plays in slow motion at 0.45×, from `public/t3-slow.mp4`. `build/remotion/make_slowmo.sh` makes that clip with ffmpeg `minterpolate` (mci, aobmc, bidir), so the in-between frames are interpolated rather than repeated. `render.sh` runs it, and the derived clip is git-ignored and rebuilt from `t3-dune-desk.mp4`. The takeoff and the crash stay at about 1×.
+  - The fall goes from about 0.9 s to about 1.8 s on screen (+0.92 s). There is a little smearing in the sand at the end of the crash.
+  - `Seg.alt` in `HeroV22.tsx` swaps in the slowed copy over that source range. The keys stay in source time, so `M()` and the cues still map: the whoosh peaks mid-air at 22.0 s and the crash lands at 23.0 s.
+  - Bed: the tail stays at 25.0 s, now just before the end card (25.47 s). −13.4 LUFS, −1.8 dBFS peak. Render: `COMP=AlfaHeroV22 bash render.sh v25`.
+- **v26** (2026-11-24): `renders/alfa-hero-v26.mp4`, 31.46 s. Team: «بدي من ثانية 13 ل 17 بدي ياه اول اشي وعيد الفيديو بعدو عادي، بس هادي الهوك».
+  - A hook up front: 0–4 s is v25's 13–17 s, with its own picture and sound: the second jab, the match cut into the hook, the hook landing, «Not a fight!», and her duck. The bed's drop restarts on the bar line at 13.0, so the hook is two clean bars.
+  - Then all of v25 from frame 0, with a `gen-boom` (0.5) on the cut under the ALFA title.
+  - Code: `src/HeroHook.tsx` (`AlfaHeroHook`): two `<Sequence>`s of `AlfaHeroV22`, the first starting at −13 s.
+  - −13.2 LUFS, −0.8 dBFS peak. Render: `COMP=AlfaHeroHook bash render.sh v26`.
+- **v27** (2026-11-24): `renders/alfa-hero-v27.mp4`, 30.33 s (−1.13 s). Team: «زبط الفيديو والانتقال الاول وترتب كل شي فيه وتحاول تخليه اقصر شي بسيطة».
+  - The film (`AlfaHeroV22`) is 26.24 s, down from 27.47 s:
+    - B1 at her desk is 0.5 s shorter;
+    - the ring's tail after the duck is 0.4 s shorter;
+    - the chair before the end card is 0.35 s shorter.
+    - The bed was re-cut on bar lines to fit (`make_music.sh`). The drop now restarts at 12.5 s.
+  - The hook is 3.5 s, the film's 12.5–16.0 s. It starts on the second jab, on the drop's downbeat.
+  - The first transition is no longer a hard cut. It is a 0.6 s rewind:
+    - the film runs backwards, accelerating, from 16.0 s to frame 0 (ring → roofs → the laptop burst → her desk);
+    - a light VHS look: ◀◀, scan lines, a rolling tracking band, jitter and an RGB split;
+    - the sound is `audio/rewind.wav`, the bed's drop reversed at 8.33× (`make_music.sh`). Then the film starts with the boom under ALFA.
+  - Code: `src/HeroHook.tsx` (`Rewind` freezes `<AlfaHeroV22 noSound/>` on the rewound frame). `AlfaHeroV22` gained a `noSound` prop.
+  - −13.1 LUFS, −1.6 dBFS peak. Render: `COMP=AlfaHeroHook bash render.sh v27`.
+- **Covers v2** (2026-11-23): `renders/alfa-hero-cover-v2.png` (1080×1920) and `renders/alfa-hero-cover-wide-v2.png` (1920×1080), «زبط غلاف ALFA متلهم». Restyled to the team's Genjutsu covers. The colours, fonts, shear and pill come from the team's scripts (`~/Videos/adflex-plan/slate2-motion/work/make_cover_solo.py`, `slate3-auntie/scripts/make_cover.py`):
+  - the pill: gradient, white rim, tilted 3.2°;
+  - the headline: Archivo 900 wdth 125, sheared 0.20, with the violet → peach gradient line;
+  - the yellow line with a 👇;
+  - "AdFlex.ai" bottom right, over the deep violet-black bottom.
+  - Code: `build/remotion/src/Cover.tsx` (`AlfaCover`, `AlfaCoverWide`), with the photo read from its CDN link. v1 (2026-11-20) was an approximation from the reference image.
+- **Covers v4** (2026-11-24): `renders/alfa-hero-cover-v4.png` and `renders/alfa-hero-cover-wide-v4.png`. Team: «في صورة الغلاف خلي البنت شالحة اكتر». The layout is the same as v3. The photo is now A3b (assets.md): A3 edited so her helmet and goggles are off and her riding suit's top is tied at her waist over a black sports tank top. Her face, the bike, the dune and the light are unchanged.
+- **Covers v3** (2026-11-23): `renders/alfa-hero-cover-v3.png` and `renders/alfa-hero-cover-wide-v3.png`. Team: «احدف ادفلكس من تحت، وخلي النص سطر واحد ونزل البادج ليكون في نفس الموقع», «تاكد تاخد نفس ستايل البادج الوانو والشادو».
+  - "AdFlex.ai" is removed, and the headline sits on one line ("SAME DESK. **NEW WORLD.**").
+  - Everything now follows the 9:16 Auntie cover script (`slate3-auntie/scripts/make_cover.py`) instead of the slate2 one:
+    - its badge: solid violet rgb(106,46,236), a 3 px white rim, the rgb(104,43,235) glow 12 px down, Montserrat Black Italic, turned 1.5°, at the Auntie cover's position (78, 310);
+    - Montserrat Black Italic for the headline, with the Auntie gradient (112,60,244 → 190,110,230 → 245,160,190);
+    - Montserrat ExtraBold Italic for the yellow line;
+    - the dark text shadow and the Auntie shading.
 - **v19** (2026-11-18): `renders/alfa-hero-v19.mp4`, 18.15 s, script v15, **with sound** (v18 picture). Music generation was down on dev (3 failures), so the bed reuses the team's own unused track: the workflow hero's first music (120 BPM, intro, drop at 8.0 s), arranged on bar lines by `build/remotion/make_music.sh` into `trip-bed.wav`: low-passed intro while she's bored, opens up on Send (3.75 s), the drop lands as her screen pulls her in (4.0 s), the drop again on a downbeat at 12 s, the tail plus the intro groove under the end card so the loop is seamless on the beat. The bed dips 45 % in each jam. Cues (existing SFX): riser into the drop, click on every Send, whoosh on the yank, impact as ALFA lands on the card. The website file stays the silent v18 (same picture). Render: `COMP=AlfaHeroV14 bash render.sh v19` (silent: `SILENT=1`).
 - **v18** (2026-11-18): `renders/alfa-hero-v18.mp4`, 18.15 s, script v15, silent (the website version). Adds the 2 s end card «لقطة الختمة»: her desk (T3 extended to 4.9 s, still smiling) blurs and dims; the AdFlex logo drops in, ALFA rises letter by letter, "WORKS WITH THE AI YOU ALREADY USE" types on, CLAUDE · CHATGPT · MCP come up small and equal-weight, ALFA · AVAILABLE ON ADFLEX.AI at the bottom; it clears into the dim hand-off to frame 0. Music cut pending (the first track failed). Render: `SILENT=1 COMP=AlfaHeroV14 bash render.sh v18`.
 - **v17** (2026-11-18): `renders/alfa-hero-v17.mp4`, 16.15 s, script v15 (the bored trip). v16 with the client tags and the brand-kit chip removed and the new prompt lines. Render: `SILENT=1 COMP=AlfaHeroV14 bash render.sh v17`.
@@ -290,6 +355,7 @@ Never schedule or publish a post while recording unless the team explicitly asks
 Quote first, get a yes to the amount, then log it here and update `cost_credits` in `brief.md`.
 | Date | What | Credits | Approved by |
 |---|---|---|---|
+| 2026-11-24 | A3b cover photo: A3 with the helmet off and the suit top tied at the waist (gpt-image-2-6-sunburst edit), op `fb5dae3a-0ad2-48c8-91ce-f841098298c0` | 70 | team: «ااه» to «بولّد بـ 70 كريدت؟» |
 | 2026-11-19 | ALFA type demo music, 20 s (ElevenLabs Music v2.5, op `9fcbcc5d-…`): real track, ticking build, drop at 8.025 s (asked for 3 s), final hit 16.025 s; re-cut on the beat in `build/alfa_type_demo_sound.sh` | 38 | team: «اه ولّدها بـ 38» |
 | 2026-11-19 | ALFA type demo sound: music, 9 s (ElevenLabs Music v2.5, op `00fae3cf-…`) **delivered but unusable as a bed**: near-silent for 3.9 s, one hit at 4 s, then a decaying bass pulse; used only as the drop hit. + 8 SFX (ElevenLabs SFX v2, 8 × 6): slam, glitch, whoosh, boom, sparkle, pop, stop, sting | 17.5 + 48 = 65.5 | team: «اه ولّد الكل بـ 65.5» |
 | 2026-11-18 | Music, same prompt (ElevenLabs Music **v2**), op `alfa-v18-music-v2`: **failed** after 5.7 min, no file; 34.5 reserved, refund unverified. 3 failures in a row on dev: music generation looks down | 34.5? | team: «جرب ع ادفلكس ديف» to «بجرّب v2 بالـ 34.5 كريدت؟» |
@@ -306,6 +372,8 @@ Quote first, get a yes to the amount, then log it here and update `cost_credits`
 | 2026-11-18 | E1 high-five end frame (nano-banana-2) + C1 desk clip, 5 s 720p (Gemini Omni Flash 1.2, first/last frame) | 60 + 315 = 375 | team: «اه بلش، 515 مع 720» (ceiling 515; 720p came to 315) |
 
 ## Versions and feedback
+- 2026-11-25: **landing strip card** (AlfaHeroCard, card-v2) and the hero card re-encoded in TV range. Team: «الفيديو مش شغال», «اعمل نسخة للي هان ومن غير هوامش بيضا».
+- 2026-11-25: **landing hero card** from v27 in the FE repo. Team: «في فيديو الفا هان بدي ياك تضيفو في الريبو تبعت الديف وتحطو كارد هيرو بامتداد ويب».
 - 2026-11-18: **web files** from v18. Team: «اعمل الفيدو للويب».
 - 2026-11-18: **v19** (script v15). Team: «حط الموسيقى» after the music generations failed. Reused the workflow hero's unused first track and SFX (0 credits).
 - 2026-11-18: **v18** (script v15). Team on v17: «حط الموسيقى ولقطة الختمة». End card done; music approved «ااه كمل» to the 34.5 quote, but the generation failed.

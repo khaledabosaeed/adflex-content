@@ -45,7 +45,7 @@ const V13_REST: Seg[] = [
   {name: 'T3: thrown off the bike, she drops into her chair', src: 't3-dune-desk.mp4', keys: [[11.35, 0], [12.4, 1.5], [13.0, 2.2], [14.2, 3.6], [16.2, 4.9]]}, // (v18) she keeps smiling under the end card
 ];
 // VOLT is already running inside her screen when it fills the frame, so it continues without the landing cut
-const SEGS: Seg[] = [...OPENING, ...V13_REST.map((g) => ({...g, land: g.src === 'act-volt.mp4' ? false : g.land, keys: g.keys.map(([t, v]) => [t + D, v] as [number, number])}))];
+export const SEGS: Seg[] = [...OPENING, ...V13_REST.map((g) => ({...g, land: g.src === 'act-volt.mp4' ? false : g.land, keys: g.keys.map(([t, v]) => [t + D, v] as [number, number])}))];
 export const V14_SECONDS = 16.2 + D; // v18: + the 2 s end card
 
 const remap = (keys: [number, number][], t: number) => {
@@ -413,7 +413,7 @@ const BubbleLayer: React.FC = () => {
 
 /* ---------- v19 sound «حط الموسيقى»: the arranged bed (make_music.sh) and a few cues from existing SFX ---------- */
 // The website plays it muted (render with SILENT=1 for the site file); the sound is for viewers who unmute and the social cut.
-const CUES: {at: number; src: string; vol: number}[] = [
+export const CUES: {at: number; src: string; vol: number}[] = [
   {at: 2.95, src: 'audio/riser.mp3', vol: 0.4}, // peaks at 1.0 s: builds into the drop as her screen pulls her in
   {at: 3.75, src: 'audio/click.wav', vol: 0.6}, // Send on the ALFA screen
   {at: T5_YANK - 0.08, src: 'audio/whoosh.mp3', vol: 0.8}, // yanked into the screen

@@ -80,3 +80,16 @@ Full recipes are in `motion-styles/3d-icon-pops.md`, `word-synced-captions.md` a
 - `tools/web_hero.sh <silent master>` makes the site files on the GPU: H.264 NVENC with `-multipass fullres -spatial-aq 1 -temporal-aq 1` at a 3 Mbps VBR target is 6.8 MB for 18 s of heavy generated footage at SSIM 0.986 (no visible difference in crops). Constant quality (`-cq 24`) came out at 12 MB, so cap the bitrate instead.
 - Make the poster from frame 0, not a later frame, so the poster-to-video swap doesn't jump. Strip the audio (`-an`) on the site files.
 - **WebM can't be made on this machine's GPUs** (checked 2026-11-18): the RTX 3060 (Ampere) NVENC encodes only H.264/HEVC (no NVIDIA card encodes VP9; AV1 encode starts with RTX 40). The Intel Tiger Lake-H GT1 iGPU, even with RPM Fusion's full `intel-media-driver`, exposes H.264/HEVC (incl. low-power VDEnc) but no VP9 or AV1 encode entrypoint. WebM here means a CPU encode (libvpx-vp9 / SVT-AV1), or a machine with an RTX 40 / Intel Arc GPU (AV1 in WebM).
+
+## A first/last-frame transition clip often runs on into the next world: cut on matching action there (alfa-hero v24, 2026-11-23)
+- A generated transition (first frame = the end of shot A, last frame = the start of shot B) usually keeps going after the moment you meant to cut on, and it keeps going in shot B's world with shot B's framing. In alfa-hero, T1 lands Leen on the ropes and then plays its own take of the fight.
+- Cutting at the landing straight into B's clip read as a jump («مبين انها مقصوصة»). Play the transition clip on, and find the frame where it and clip B show the same action from about the same angle; here it was the opponent cocking the hook, at T1 4.75 s and KNOCKOUT 2.0 s. Cut there with no landing zoom: it reads as one take.
+- To find it, put the transition's tail and clip B's head side by side at 8 fps.
+
+## When a shot needs more time than its clip has, slow only the action, and interpolate (alfa-hero v25, 2026-11-23)
+- Extend a shot from unused footage first; the team rejected slowing a whole film («انت بطأت الفيديو»). When the action itself is all the clip has (Leen's fall off the bike was 0.7 s in the air), slow just that stretch (0.45× here) and keep the takeoff and the landing at about 1×.
+- Under about 0.8×, repeated frames stutter. Make a derived clip with `minterpolate=fps=<24/rate>:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1`, then `setpts=PTS/<rate>,fps=24` (alfa-hero `build/remotion/make_slowmo.sh`). It holds up on bodies and sky; fast sand smears a little.
+
+
+## Web WebM must be TV range (2026-11-25, alfa-hero)
+Remotion masters come out full range (`yuvj420p`, `color_range=pc`). A VP9 WebM encoded straight from one kept `color_range=pc`, and it did not play in the team's Chrome on Linux (headless Chrome played it; the only difference from the cards that play was the range, so TV range is the likely fix, to confirm). Scale with `out_range=tv`, use `format=yuv420p`, and tag `-color_range tv` (see `videos/hero/alfa-hero/build/web_card.sh`). Check with `ffprobe -show_entries stream=color_range` against a card that already plays.
