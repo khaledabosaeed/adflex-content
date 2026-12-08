@@ -1,0 +1,8 @@
+# Media this build needs but git ignores (clips, music, SFX). Fetch with: bash tools/fetch_media.sh <this file>
+# path (relative to this folder)	url	sha256   (get the hash with: sha256sum public/<file>)
+public/clips/s1.mp4	https://cdn-dev.adflex.ai/ai-video/6acb3fb640ba55f116584c78/generated-videos/6fbcbfbc-cac1-4ac1-8162-76aef2cd193a.mp4	027e63607b9cfded618ca3f37482f39bc6f4e40e050696da9ff8966b8daecce0
+public/clips/a.mp4	https://cdn-dev.adflex.ai/ai-video/6acb3fb640ba55f116584c78/generated-videos/a0099f1a-de7f-4243-bb2f-0149b88ebfa3.mp4	fd7b989906c9e90bfa1746cc1fdacd036c56166ef9cbe476ad0df519d654f09e
+public/clips/b.mp4	https://cdn-dev.adflex.ai/ai-video/6acb3fb640ba55f116584c78/generated-videos/fd7409ca-6375-4141-ab2c-e2c8ccf6538e.mp4	164588b90e03dcf068e02d7df1c338e7c0ba3c735c3350e0060d000180ccece9
+public/clips/c.mp4	https://cdn-dev.adflex.ai/ai-video/6acb3fb640ba55f116584c78/generated-videos/4adeff54-8c2f-491c-ae6e-77a0d7b3fe1d.mp4	26a423ba996174f7e588b4ab7fbae842faedad84fc3641f61e4d0ef09ea4ad6b
+public/clips/d.mp4	https://cdn-dev.adflex.ai/ai-video/6acb3fb640ba55f116584c78/generated-videos/b7a16079-2ba9-4b04-8e88-f30bf503c585.mp4	2a281ecb37915cdff606bb9119c3ecbdf88369301387e2ba27ba438c07f723c7
+public/clips/e.mp4	https://cdn-dev.adflex.ai/ai-video/6acb3fb640ba55f116584c78/generated-videos/009e7e7c-79e0-4aae-8c47-31075bb7bd15.mp4	d82033c6efec2f473a98c76a4e9703a9ece320b19a0baf2151a7faa352488524

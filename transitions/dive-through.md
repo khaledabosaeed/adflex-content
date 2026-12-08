@@ -4,7 +4,7 @@ slug: "dive-through"
 type: "transition"
 fits: [hero, ad, social]
 source: "Higgsfield Talent Contest card (14.5 s, 16:9, silent), 6.30–7.13 s: https://static-public-media.higgsfield.ai/cards/9a1e389f-efeb-4b7a-a0e6-2b39defe2116.mp4 · page https://higgsfield.ai/contests/talent-contest. Also our own workflow-hero v3 (dive through the ×)."
-used_in: [workflow-hero]
+used_in: [workflow-hero, avatar6-hero]
 ---
 
 # Dive through an object

@@ -4,7 +4,7 @@ slug: "style-swap-cut"
 type: "transition"
 fits: [hero, social, ad]
 source: "Higgsfield Talent Contest card, 9.55–10.4 s: https://static-public-media.higgsfield.ai/cards/9a1e389f-efeb-4b7a-a0e6-2b39defe2116.mp4 · page https://higgsfield.ai/contests/talent-contest. Also the Genjutsu promo's diagonal anime/real split with 0.5 s matched cuts: https://cdn.higgsfield.ai/card/16eebc9a-8310-4f68-8a02-1e2e6f109169.mp4"
-used_in: []
+used_in: [avatar6-hero]
 ---
 
 # Style-swap match cut

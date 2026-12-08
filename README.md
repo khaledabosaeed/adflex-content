@@ -38,6 +38,7 @@ Status as of 2026-11-20.
 | [alfa-agent-reel](videos/ad/alfa-agent-reel/brief.md) | ALFA: a full campaign from one line | 24 s, 9:16, Arabic | v3 done |
 | [hayla-launch-reel](videos/ad/hayla-launch-reel/brief.md) | «الإطلاق بكرا»: Saudi family launches the «هيلة» can overnight | 40 s / 35 s, 9:16 | v16 + v6 done |
 | [zaatar-cat-reel](videos/ad/zaatar-cat-reel/brief.md) | Zaatar the cat: "I made this ad in one chat" | 42 s, 9:16, Arabic | v4 done; re-record screens on prod |
+| [snail-ads](videos/ad/snail-ads/brief.md) | Three snail ads: «شغلك ماشي على حلزونة», content machine, AdFlex + Claude; price end card | 3 × 11.5–12.8 s, 9:16 + 16:9, Gulf Arabic | v1 rendered, awaiting review |
 
 ### Social (`videos/social/`)
 | Slug | Video | Format | Status |
@@ -54,6 +55,7 @@ Status as of 2026-11-20.
 | [genjutsu-promo](videos/hero/genjutsu-promo/brief.md) | Genjutsu swap tool promo | 20 s, 16:9 | Final |
 | [workflow-hero](videos/hero/workflow-hero/brief.md) | "Workflow × ALFA" hero: one sentence to ALFA builds and runs a real workflow | 21.8 s, 16:9, loop with music + SFX | v18 (final quality: ProRes master, new music + SFX, upscaled story) rendered, awaiting review |
 | [alfa-hero](videos/hero/alfa-hero/brief.md) | "The bored trip": bored at her desk, Leen asks ALFA to take her somewhere wild and tours the rooftops, a boxing ring and the desert, prompting her way out of each jam until ALFA takes her home | 16 s, 16:9, silent loop | v27 cut (ring-fight hook, rewind transition to the start, tightened, 30.3 s), v26 cut (the ring fight as a hook up front, 31.5 s), v25 cut (longer shots, the ring as one take, hits on every punch, slow-motion fall, 27.47 s), v20 cut with music, SFX on every transition + end card, v18 silent for the site (script v15: no brands, she goes into her screen, Leen carries every transition) |
+| [avatar6-hero](videos/hero/avatar6-hero/brief.md) | "She can't film today": HeyGen Avatar 6 on AdFlex. Lana, in rollers and a face mask, gives AdFlex one photo and a voice note, and her avatar does the launch video while outfits and places swap | 13 s, 16:9, silent loop | Cut v4 rendered to Script v2 (11 shots: hook, deadline problem, title, 3 outputs with whip-pans, pull-back, reaction, full-screen result), awaiting review; music next |
 | [astra-mcp-hero](videos/hero/astra-mcp-hero/brief.md) | "AdFlex MCP × GPT-6.2 Astra": Sama asks ChatGPT for a white horse in the desert, and her prompt builds the scene, then the film, ads and posts | ~18.5 s, 16:9, silent loop | Animatic v1 (placeholders, no credits) awaiting review |
 
 **Nothing has been published.** Some posts exist as drafts only.

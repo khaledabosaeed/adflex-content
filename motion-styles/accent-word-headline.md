@@ -4,7 +4,7 @@ slug: "accent-word-headline"
 type: "graphics"
 fits: [hero, ad, social]
 source: "Higgsfield AI launch (42 s), 30.41–31.12 s (also the 3.93–7.7 s title): https://video.twimg.com/amplify_video/2013725657914843141/vid/avc1/720x880/_NdNdeDsZhkyh6xB.mp4?tag=14 · page https://whatships.com/videos/higgsfield-ai-launch/. higgsfield — so it turns out i was right. (15 s), 1.1–3.5 s and 13.43–15 s: https://video.twimg.com/amplify_video/2055372937813774336/vid/avc1/1920x1080/4ZNo33gN7u3pQW6p.mp4 · page https://whatships.com/videos/higgsfield/. Claude + Higgsfield MCP — 18-minute breakdown of… (1134 s), 1.63–2.13 s (lockup): https://video.twimg.com/amplify_video/2056404580619919361/vid/avc1/1920x1080/wT7FGshDUzNLLoiU.mp4 · page https://whatships.com/videos/claude-higgsfield-mcp/. Higgsfield — Gemini Omni 1.1 Flash is live (77 s), ~11.9 s and 27–28 s (wrapped variant): https://video.twimg.com/amplify_video/2093448096311382016/vid/avc1/1920x1080/tm6lzTYZJQoIdEzn.mp4 · page https://whatships.com/videos/higgsfield-omni-1-1-flash/"
-used_in: []
+used_in: [avatar6-hero]
 ---
 
 # Accent-word headline

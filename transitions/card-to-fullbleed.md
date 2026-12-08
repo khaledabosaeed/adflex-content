@@ -4,7 +4,7 @@ slug: "card-to-fullbleed"
 type: "transition"
 fits: [hero, ad, social]
 source: "Higgsfield — Claude Fable 5.1 for 3D spatial design (57 s), 8.10–8.23 s: https://video.twimg.com/amplify_video/2095483820934041600/vid/avc1/1920x1080/SXJf8yUuVvIpqXxB.mp4 · page https://whatships.com/videos/higgsfield-fable-5-1/. Supercomputer — How to run paid ads on Supercomputer… (68 s), 45.6–48.1 s: https://video.twimg.com/amplify_video/2055680164101832704/vid/avc1/1920x1080/kjD89CicQd4hkiFs.mp4 · page https://whatships.com/videos/supercomputer-4350/. Higgsfield — motion design in After Effects (82 s), 20.47–21.2 s: https://video.twimg.com/amplify_video/2098407971227398144/vid/avc1/1920x1080/jFycYXjVGgAwzmzi.mp4 · page https://whatships.com/videos/higgsfield-motion-design/. Higgsfield Genjutsu Lite — step into a video (29 s), 4.99–5.33 s (shrink): https://video.twimg.com/amplify_video/2112640616387772416/vid/avc1/1920x1080/cBcDqM1e80f0gPNQ.mp4 · page https://whatships.com/videos/higgsfield-genjutsu-lite/. Higgsfield AI launch (42 s), 9.8–10.8 s: https://video.twimg.com/amplify_video/2013725657914843141/vid/avc1/720x880/_NdNdeDsZhkyh6xB.mp4?tag=14 · page https://whatships.com/videos/higgsfield-ai-launch/"
-used_in: [workflow-hero]
+used_in: [workflow-hero, avatar6-hero]
 ---
 
 # Card → full bleed

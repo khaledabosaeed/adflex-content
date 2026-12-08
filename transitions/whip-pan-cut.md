@@ -4,7 +4,7 @@ slug: "whip-pan-cut"
 type: "transition"
 fits: [social, ad, hero]
 source: "Higgsfield Talent Contest card, 11.55–11.9 s: https://static-public-media.higgsfield.ai/cards/9a1e389f-efeb-4b7a-a0e6-2b39defe2116.mp4 · page https://higgsfield.ai/contests/talent-contest"
-used_in: [workflow-hero]
+used_in: [workflow-hero, avatar6-hero]
 ---
 
 # Whip-pan cut (footage)

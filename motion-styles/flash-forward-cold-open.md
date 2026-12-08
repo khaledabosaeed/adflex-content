@@ -4,7 +4,7 @@ slug: "flash-forward-cold-open"
 type: "edit"
 fits: [ad, social]
 source: "Passport Rush — an open-source hybrid short (303 s), 0–5 s: https://video.twimg.com/amplify_video/2103563594655031296/vid/avc1/1920x1080/_t0m0eC0u3GLYTh_.mp4 · page https://whatships.com/videos/passport-rush/. Claude + Higgsfield MCP — 18-minute breakdown of… (1134 s), 0–26.17 s: https://video.twimg.com/amplify_video/2056404580619919361/vid/avc1/1920x1080/wT7FGshDUzNLLoiU.mp4 · page https://whatships.com/videos/claude-higgsfield-mcp/"
-used_in: []
+used_in: [avatar6-hero]
 ---
 
 # Flash-forward cold open

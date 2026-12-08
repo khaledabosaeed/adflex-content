@@ -4,7 +4,7 @@ slug: "hard-cut-blur-settle"
 type: "transition"
 fits: [hero, ad, social]
 source: "Higgsfield Fable 5.2 × Higgsfield MCP card, cuts at 2.03 s, 4.63 s and 6.98 s: https://static-public-media.higgsfield.ai/cards/b7c76e0d-2ca5-431e-b1ee-4b2ecc3bf984.mp4 · page https://higgsfield.ai/mcp?tab=claude"
-used_in: []
+used_in: [avatar6-hero]
 ---
 
 # Hard cut + blur settle
