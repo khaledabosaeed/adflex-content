@@ -18,22 +18,27 @@ bash ../../../../../tools/fetch_media.sh media.tsv
 #  - one bundle for every step (each extra bundle costs ~10 s CPU).
 if command -v nvidia-smi >/dev/null 2>&1; then
   export __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json
+  # With the NVIDIA driver loaded, Chrome reaches the RTX only through ANGLE on EGL (PRIME offload above): measured on
+  # avatar6-hero 2026-12-03, angle-egl 23 s at up to 33 % GPU; vulkan stayed on Intel/llvmpipe (0 % GPU), swangle 30 s.
+  GL_DEFAULT=angle-egl
 fi
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 npx remotion bundle --out-dir "$TMP/bundle" --log=error >/dev/null
 FPS=$(npx remotion compositions "$TMP/bundle" 2>/dev/null | awk -v c="$COMP" '$1==c {print $2; exit}'); FPS=${FPS:-24}
 npx remotion render "$TMP/bundle" "$COMP" "$TMP/f" --sequence --image-format=jpeg --jpeg-quality=95 \
-  --gl="${GL:-vulkan}" --concurrency="${CONC:-4}" --log=error "$@"
-if [ "${NVENC:-1}" = 1 ] && ffmpeg -hide_banner -encoders 2>/dev/null | grep -q h264_nvenc; then
+  --gl="${GL:-${GL_DEFAULT:-vulkan}}" --concurrency="${CONC:-4}" --log=error "$@"
+# Test a real NVENC encode: listing the encoder isn't enough (the driver may not be loaded), and `| grep -q` under
+# pipefail fails on SIGPIPE, which silently fell back to x264 every time.
+if [ "${NVENC:-1}" = 1 ] && ffmpeg -hide_banner -v error -f lavfi -i color=c=black:s=256x256:d=0.1 -frames:v 1 -c:v h264_nvenc -f null - >/dev/null 2>&1; then
   VENC=(-c:v h264_nvenc -preset p7 -tune hq -rc vbr -cq 16 -b:v 0 -profile:v high)
 else
   VENC=(-c:v libx264 -crf 16 -preset medium)
 fi
-# Audio: rendered alone from the same bundle and peak-limited. SILENT=1 skips it (silent heroes).
+# Audio: rendered alone from the same bundle and peak-limited (LIMIT=<0..1> to change it; check the true peak it prints). SILENT=1 skips it (silent heroes).
 AIN=(); AOUT=()
 if [ "${SILENT:-0}" != 1 ]; then
   npx remotion render "$TMP/bundle" "$COMP" "$TMP/a.wav" --codec=wav --log=error "$@"
-  AIN=(-i "$TMP/a.wav"); AOUT=(-af "alimiter=limit=0.7:attack=2:release=40:level=false" -c:a aac -b:a 192k)
+  AIN=(-i "$TMP/a.wav"); AOUT=(-af "alimiter=limit=${LIMIT:-0.7}:attack=2:release=40:level=false" -c:a aac -b:a 192k)
 fi
 ffmpeg -nostdin -v error -y -framerate "$FPS" -pattern_type glob -i "$TMP/f/*.jpeg" "${AIN[@]}" \
   "${VENC[@]}" -pix_fmt yuv420p "${AOUT[@]}" -shortest -movflags +faststart "$OUT.mp4"

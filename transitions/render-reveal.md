@@ -4,7 +4,7 @@ slug: "render-reveal"
 type: "transition"
 fits: [hero, ad, social]
 source: "Higgsfield — prompt scenes and cameras in Blender (49 s), 19.78–20.15 s: https://video.twimg.com/amplify_video/2092255568828522496/vid/avc1/1920x1080/1AxgC4ujXX9DDhQK.mp4 · page https://whatships.com/videos/higgsfield-blender/. Higgsfield Playable — games from a prompt (32 s), 9.77–9.97 s: https://video.twimg.com/amplify_video/2114769021774028800/vid/avc1/1440x1080/SXc6ovz8cKC-WfTI.mp4 · page https://whatships.com/videos/higgsfield-playable/. Higgsfield API — 100% cashback (26 s), 19.63–20.4 s: https://video.twimg.com/amplify_video/2103234267052646400/vid/avc1/1920x1080/8LaYVBn-o-U3XwQ_.mp4 · page https://whatships.com/videos/higgsfield-cashback/"
-used_in: []
+used_in: [avatar6-hero]
 ---
 
 # Render reveal

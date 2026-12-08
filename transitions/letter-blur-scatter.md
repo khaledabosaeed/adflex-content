@@ -4,7 +4,7 @@ slug: "letter-blur-scatter"
 type: "transition"
 fits: [hero, ad, social]
 source: "Higgsfield AI launch (42 s), 12.93–13.55 s: https://video.twimg.com/amplify_video/2013725657914843141/vid/avc1/720x880/_NdNdeDsZhkyh6xB.mp4?tag=14 · page https://whatships.com/videos/higgsfield-ai-launch/. Claude + Higgsfield MCP — 18-minute breakdown of… (1134 s), 13.1–13.66 s: https://video.twimg.com/amplify_video/2056404580619919361/vid/avc1/1920x1080/wT7FGshDUzNLLoiU.mp4 · page https://whatships.com/videos/claude-higgsfield-mcp/"
-used_in: [avatar6-hero]
+used_in: []
 ---
 
 # Letter blur scatter

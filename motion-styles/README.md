@@ -68,6 +68,7 @@ The code that applies these rules is `tools/talking-head-reel/remotion/src/motio
 | [Button press](button-press.md) | graphics | hero, ad, social | Higgsfield Supercomputer, Academy | |
 | [Connector handshake](connector-handshake.md) | graphics | hero, ad, social | Higgsfield Supercomputer | |
 | [Memory node graph](memory-node-graph.md) | graphics | hero, ad | Higgsfield Supercomputer | |
+| [Fast-typed caps with a colour wake](wake-typed-caps.md) | graphics | hero, ad, social | Higgsfield Ad Multiplier | avatar6-hero |
 | [Accent-word headline](accent-word-headline.md) | graphics | hero, ad, social | Higgsfield AI launch, Omni 1.1 Flash, Claude + Higgsfield MCP | |
 | [Text behind the subject](text-behind-subject.md) | graphics | hero, ad, social | Higgsfield Katana, Omni 1.1 Flash, Claude + Higgsfield MCP | |
 | [Corner promo bug](corner-promo-bug.md) | graphics | ad, social | Higgsfield Hell Grind, Passport Rush | |

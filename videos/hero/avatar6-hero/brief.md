@@ -3,14 +3,14 @@ title: "HeyGen Avatar 6 on AdFlex: she can't film today, her avatar can"
 slug: "avatar6-hero"
 status: "editing"            # idea / script approved / stills / animating / editing / done / published
 type: "hero"
-format: "13 s, 16:9, 1920x1080, 24 fps, loop; silent site file + a music-only cut"
-language: "English on-screen labels; no voice, music only"
+format: "19.7 s, 16:9, 1920x1080, 24 fps, loop; silent site file + a music-only cut"
+language: "English on-screen labels + ES/AR speech subtitles and an \"Any language\" beat landing on Arabic; no voice, music only"
 adflex_account: "prod Adflex (the UI recording and the avatar outputs); devAdflex is fine for lifestyle stills"
-characters: "new cast: lana (founder, the avatar), maya (her friend); sheets to make"
-motion_styles: [flash-forward-cold-open, whip-pan-cut, accent-word-headline, letter-blur-scatter, hard-cut-blur-settle, style-swap-cut, dive-through, card-to-fullbleed, button-press, pixel-square-burst]
+characters: "new cast: lana (founder, the avatar); maya (her friend) was cut in v16"
+motion_styles: [wake-typed-caps, colour-wash-cut, pixel-square-burst, render-reveal, card-to-fullbleed, hard-cut-blur-settle, flare-fly-in]
 cta: "HEYGEN AVATAR 6 · AVAILABLE ON ADFLEX.AI"
 production_chat: ""
-cost_credits: 2076           # running total; each spend is listed in production.md "Credits"
+cost_credits: 6358           # running total; each spend is listed in production.md "Credits"
 final_url: ""             # where the approved final lives (Drive / CDN)
 published: false
 ---
@@ -24,7 +24,7 @@ published: false
 - **Success metric:** TODO
 
 ## Idea
-Lana, the founder of an invented label, has to post her launch video today, and it's 8 a.m.: hair in rollers, a green clay mask on her face. Instead of filming she gives AdFlex one good photo and a voice note. Her avatar talks to camera at the same framing while the outfit and the place change on every cut. The camera then pulls back out of her laptop to show the real Lana, still in her mask, watching herself. Her friend Maya leans in and looks from the screen to Lana and back.
+Lana, the founder of an invented label, has to post her launch video today, and it's 8 a.m.: hair in rollers, a green clay mask on her face. Instead of filming she gives AdFlex one good photo and a voice note. Her avatar talks to camera at the same framing while the outfit and the place change on every cut. The camera then pulls back out of her laptop to show the real Lana, still in her mask, watching herself: she sips her coffee and a small, proud smile comes (cut v16; her friend Maya was cut because her reactions read fake and she was never set up).
 
 ## Reference
 ElevenLabs "New model · HeyGen Avatar 6 · Eleven Creative" reel (25 s, 9:16): https://www.instagram.com/reel/Df4eOI6pVXX/ (AdFlex copy: https://cdn.adflex.ai/alfa-attachments/6a4e858a12b2fc125b9e380a/050b0edd-a451-4b39-afa2-f31063ed86aa.mp4). Breakdown in [`references/hero/README.md`](../../../references/hero/README.md).

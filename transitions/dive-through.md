@@ -40,3 +40,5 @@ The camera flies at an object in the scene that has a hole or a screen in it (th
 
 ## Examples
 - workflow-hero v3: `renders/workflow-hero-v3.mp4` (git-ignored), ALFA → canvas.
+- avatar6-hero v14: into her **pupil**, out of a laptop **screen** (`EyeDive` / `ScreenOut` in its `Video.tsx`). The pupil is the zoom origin, so a portal masked at the pupil stays fixed and simply grows. Show the portal only once the pupil is big (a flat disc in a small pupil reads as a sticker), and feather its edge. "Out of the screen" = the next shot arriving from 1.3× under RGB sub-pixels and scan lines that dissolve, with the display's bezel growing past the frame.
+- avatar6-hero v15: the team wanted the camera to physically **come out of the laptop**, so the exit became a pull-back (`ScreenPullBack`). The next shot's footage is pinned with a homography (`geom.ts` `homography()`) onto the screen quad of a clip where the laptop faces the camera. The quad animates from the full frame to the real screen, so the room appears around it. Clear the sub-pixel glass early in the pull, because scaled in perspective it turns into rainbow moiré.

@@ -4,7 +4,7 @@ slug: "pixel-square-burst"
 type: "transition"
 fits: [hero, ad, social]
 source: "Higgsfield Academy — from prompt to AI film (77 s), 18.6–18.9 s: https://video.twimg.com/amplify_video/2111187461342982144/vid/avc1/1920x1080/zVJRZIQLHAz0xfQa.mp4 · page https://whatships.com/videos/higgsfield-academy/. Higgsfield — Claude Fable 5.1 for 3D spatial design (57 s), 4.05–4.30 s: https://video.twimg.com/amplify_video/2095483820934041600/vid/avc1/1920x1080/SXJf8yUuVvIpqXxB.mp4 · page https://whatships.com/videos/higgsfield-fable-5-1/. Introducing Higgsfield Genjutsu Restyle (30 s), 2.85–3.25 s: https://video.twimg.com/amplify_video/2105412179881332737/vid/avc1/1920x1080/D2Md59y7AaTq6g9E.mp4 · page https://whatships.com/videos/higgsfield-genjutsu-restyle/"
-used_in: []
+used_in: [avatar6-hero]
 ---
 
 # Pixel-square burst

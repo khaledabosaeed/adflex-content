@@ -17,6 +17,7 @@
 - To offset a voice track, **prepend silence** (anullsrc concat). `adelay` silently failed on a pre-rendered track.
 - Pre-render voice trims into separate WAVs. One big inline filter graph deadlocked ffmpeg.
 - If one word is mispronounced, splice a good take of that word in from another clip.
+- Place a sound effect by its loudest frame, not its start: measure where each file peaks (RMS per 1/30 s) and start its `<Sequence>` that many frames before the hit (`from = at - peak`). Remotion's `<Audio volume>` may go above 1 for a quiet file. See `videos/hero/alfa-agents-hero/build/remotion/src/sfx14.tsx`.
 
 ## Layout
 - Screen demo over a talking head: a floating rounded box (720×440 layer at y=770, white border, shadow), with captions at y=762. Shrink close-ups to 0.76 on a blurred fill.
@@ -93,3 +94,82 @@ Full recipes are in `motion-styles/3d-icon-pops.md`, `word-synced-captions.md` a
 
 ## Web WebM must be TV range (2026-11-25, alfa-hero)
 Remotion masters come out full range (`yuvj420p`, `color_range=pc`). A VP9 WebM encoded straight from one kept `color_range=pc`, and it did not play in the team's Chrome on Linux (headless Chrome played it; the only difference from the cards that play was the range, so TV range is the likely fix, to confirm). Scale with `out_range=tv`, use `format=yuv420p`, and tag `-color_range tv` (see `videos/hero/alfa-hero/build/web_card.sh`). Check with `ffprobe -show_entries stream=color_range` against a card that already plays.
+
+## Diving into an object that sits on the frame edge (avatar6-hero v5, 2026-12-02)
+A zoom about a point on the clip's edge (the phone in S1 sits on the bottom edge, its lit screen a sliver) reads as a zoom into whatever is next to it, not into the object. Tilt instead: lift the clip (`translate` up ~0.5 frame) with vertical `MBlur`, a small push about the object, a fill in the scene's colour under the clip's edge, and the object's own glow growing until it floods the frame; open the next scene from that glow. Check the object's real position on a full-res crop of the source before choosing the move.
+
+## A phone notification belongs on the phone, and its words in a caption (avatar6-hero v9)
+- A UI card floating in mid-air next to a real person reads as a graphic, not as part of the scene. Corner-pin it onto the phone's screen instead (`quadMatrix` in a build's `geom.ts`). Track the screen's 4 corners by eye on 2 frames when the camera move is slow and linear, and render the pin inside the shot's camera transform so it rides every zoom.
+- In a low-angle shot the phone is seen almost edge-on, so pinned text gets squashed to a few pixels and is unreadable. Defocus the pin like the phone and say its words in a caption. When the lit phone sits on the usual caption line, raise the caption and add a light bottom scrim.
+- A blown screen glow can be toned down with a soft multiply over the tracked highlight.
+
+## Check each section's level after arranging music (avatar6-hero v11, 2026-12-02)
+I boosted the low-passed intro (×1.7) to make up for the "missing" highs. Low-pass keeps the bass, which carries most of the energy, so the intro came out 4 dB **louder** than the full drop and the drop felt like a dip. Turn the filtered part down (×0.55–0.6), then measure the RMS per 0.5 s on the rendered mix before calling it done; aim for the drop ≥ 4 dB above the intro, and for a riser that stays under the drop. A `make_music.sh` that `cd`s before checking `"$OUT" -nt "$0"` never rebuilds (the relative `$0` doesn't exist there); resolve it with `realpath` first.
+
+## A side character's big reaction reads fake, and an unset-up character confuses (avatar6-hero v15 → v16, 2026-12-02)
+- The team rejected the friend's reactions («مش واقعية»): MAGI-2 gave a frozen open-mouthed "O" from the first frame and a cartoon gasp. Generated reactions overshoot. Prefer small, building ones (a sip, a small smile, a glance), and start the still before the emotion.
+- They also asked why she suddenly appears. A person who shows up only at the payoff needs a setup earlier, or should go. Cutting her made the story cleaner: Lana alone, calm, watching her avatar work.
+- Free fix: an unused clip of the same set-up (same laptop quad) replaced two clips. Check `assets.md` for clips you already paid for before quoting new ones.
+- A cut-in made by cropping the same clip keeps continuity for free (cut on the action, with the clip time running on). Keep any pinned screen content inside the crop too, or the laptop at the frame's edge shows the generated screen again.
+
+## Render on the GPU? Check that it really is (2026-12-02)
+- `render.sh` picked NVENC with `ffmpeg -encoders | grep -q h264_nvenc` under `set -o pipefail`. `grep -q` exits early, ffmpeg gets SIGPIPE, the pipeline fails, so every render silently fell back to x264. It now does a real test encode.
+- On Fedora with Secure Boot, a kernel update can leave the akmods-built `nvidia` module unloadable ("Loading of module with unavailable key is rejected", `nvidia-smi` fails, nouveau runs instead). Fix: `sudo mokutil --import /etc/pki/akmods/certs/public_key.der`, then reboot and enrol it in MOK Manager.
+- Even on the GPU, Remotion decodes clip frames and takes the screenshots on the CPU. Only Chrome's drawing (blurs, transforms) and the encode move to the GPU.
+
+- **Once the driver loads (after the MOK key is enrolled), use `--gl=angle-egl`, not `vulkan`** (avatar6-hero, 2026-12-03). With the PRIME offload variables set, ANGLE on EGL put Chrome on the RTX 3060 (up to 33 % GPU, 123 frames in 23 s). `--gl=vulkan` stayed at 0 % GPU, even with `VK_DRIVER_FILES` pointing at the NVIDIA ICD. `render.sh` now picks angle-egl whenever `nvidia-smi` exists. Check with `nvidia-smi --query-gpu=utilization.gpu --format=csv` while it renders.
+
+## How Higgsfield launch films open: the first 3 s of 29 films (2026-12-03)
+Checked frame by frame at 4 fps (every Higgsfield video.twimg.com link in `references/`, `motion-styles/`, `transitions/`).
+- **Frame 0 is never black and never still.** Something moves in the first frame: a title building, or footage already mid-action. Only 2 of 29 fade in, and they take about 0.3 s.
+- **Name first (about 15/29).** The product name is the first thing you see, huge, heavy and in caps: AD MULTIPLIER, PRODUCTION SKILLS BUNDLE, EXPLAINER, AI MOTION DESIGNER, Shorts Studio, 100 % CASHBACK. It builds in 0.3–0.6 s (letters assemble, a glitch, a scale settle) and is readable by about 0.7 s. The co-brand sits small above it ("Higgsfield × Claude", "powered by Gemini Omni"). Usually on white or cream with lime and pink accents. By 2.5–3 s it hands over to the UI or the output.
+- **Output first (about 9/29).** A spectacular generated shot full frame from frame 0 (an arena, a crowd fight, a giant mask, a TV host, a chase). The first cut comes within 1–1.5 s, and the name often slams over the footage by about 1.5–2.5 s ("KLING IS BACK", "GENJUTSU").
+- **Statement (2/29).** Kinetic words, one beat each: "Say goodbye to AI slop", "DON'T / LOOK / DOWN".
+- **UI first (4/29).** The real app with the output already playing inside it.
+- None of them opens by explaining how it works. Name or spectacle comes first, and the "how" (inputs → result) arrives at 3–10 s.
+- For AdFlex: open on motion, with AdFlex first in the lockup and the partner small. A small card on a dark frame reads as slow next to these.
+
+## Cut a beat-synced music edit on whole beats (avatar6-hero v23, 2026-12-03)
+To drop shots from the middle of a cut whose music is arranged to the picture, jump the picture by a whole number of beats (v23: 5.0 s = 10 beats at 120 BPM) and play the old composition inside two Sequences (the second with `from={-cutB}`). The music then cuts on the beat and stays in sync after the jump, and the SFX that land on later cuts stay in place, with no re-arrangement. A SFX whose loudest point is just after its start (the whoosh) still lands on the new cut if the second segment begins on the old cut.
+Also: a hook of TTS voices came out 4–5 LUFS under the music body (−20.9 vs −16.5). Measure the loudness of each section, not only the whole file.
+
+## Dive into a screen in the plate (alfa-agents-hero v6, 2026-12-05)
+- Put the world *inside the same `Cam`* as the plate, pinned to the screen with `quadMatrix(1920, 1080, SCREEN)`. If you transform the quad separately, it drifts off the laptop as soon as the camera rotates.
+- Push with `s = 1.04 * 20^d` around the screen centre and shift that centre to frame centre by `d`. Exponential scale reads as constant speed, and at `d = 1` the screen covers the frame.
+- Cut to the full-frame world under streaks + a flash + a prism fringe (two tinted copies offset ±20 px, `screen` blend). The pull back out of a screen is the same move in reverse.
+- CSS 3D worlds: keep each object only while `z − camZ < perspective − 80`, since anything past the lens flips. To dive *through* a card, put the camera at `card.z − 0.92 · perspective`.
+- For a tile-by-tile "the room builds itself" reveal, use one `clip-path: path()` holding every tile's rect: one video layer, not one video per tile.
+- For speed ramps on a Magi clip, use `<Still frame={f(t)}>` with any time curve instead of `playbackRate`.
+
+## Replace "cheap" transitions with real camera moves and exact match cuts (alfa-agents-hero v7, 2026-12-05)
+The team called v6's transitions cheap: every cut was hidden under a flash, streaks, a prism fringe or a whip, and every dive used an exponential rush. v7 fixed this:
+- **Make the hard hand-overs with first→last-frame generation.** Magi 2 with `end_frame_url` (175 credits, 5 s, 1080p) gives one continuous camera move between two shots: over her shoulder into the real UI, and an empty desk through the screen. Start the clip on the exact frame the previous shot ends on, and that cut disappears.
+- **Measure match cuts on the render, don't estimate them.** Crop the two frames on either side of the cut with an ffmpeg `drawgrid` and read the object's centre and size. Estimates from the source clip were 100–200 px off. Mirror one side when the shapes face opposite ways (a crescent).
+- **To land a CSS 3D camera inside a card, ease in log(distance), not in z.** Use a Hermite in log space that ends with zero slope. The card then grows at an even rate and settles, instead of snapping in during the last frames.
+- **A rounded card that clips a clip needs `position: relative`.** A clip wrapped in `AbsoluteFill` inside a rounded card needs `position: relative` on the card, or `overflow: hidden` doesn't clip it.
+
+
+## Put a feature's work around a real person: plain-set clip, local matte, graphics in between (alfa-agents-hero v10, 2026-12-05)
+To show a product doing its jobs around a person (her brand pulled into a kit, ads appearing, a calendar floor), generate the person on a **plain, empty, evenly lit set**. Put "no objects, no screens, no text" and "clean silhouette, hair and hands separated from the background" in both the still prompt and the clip prompt. Then:
+- Cut her out locally with `@remotion/video-matting` (MODNet, `scripts/matte.mjs`, about 1 minute per 5 s clip on the RTX 3060, 0 credits).
+- Layer the frame as: plate → graphics → the matte, with the same `trimBefore` and `playbackRate` on the plate and on the matte (`transparent` on the webm). The graphics sit in the room, behind her.
+- Text and UI she should not hide (replies, labels) go above the matte.
+- When the plate's background has artefacts (Magi added dark blurry blobs behind her in one clip), replace it with the brand page under the matte instead of regenerating.
+- On a crane, `mix-blend-mode: multiply` keeps her shadow on top of a floor graphic. Tilting it 32° → 0° while scaling it 1 → 0.64 followed a Magi crane-up closely enough.
+- The matte is derived, so keep it out of `media.tsv` and have `render.sh` rebuild it when it's missing.
+
+## Cut on the music's beat grid, then measure the offset on the mix (alfa-agents-hero v11, 2026-12-05)
+For a generated track, get the tempo and beat times with librosa (`beat_track`). Lay every shot length out in beats (at 123 BPM / 30 fps, one beat = 14.63 frames) and choose the music's start so that its final hit lands where the end card cuts in. The beat tracker's phase can be a few frames off: render once, list the strong onsets of the mix (`onset_strength` + `peak_pick`), compare them with the cut frames and shift `trimBefore` by the difference (it was 4 frames here). ElevenLabs Music returned 28.5 s for an 18 s request, at full energy from the first bar, so plan to take the end of the track rather than the start.
+
+## Letter windows onto a light scene need a contrasting fill
+When a title's letters become windows onto the next shot (alfa-agents-hero `IntroStretch`), a light shot on a light page makes the word disappear. Put the subject's matte over a saturated brand colour inside the windows, then fade that colour to the real background as the camera pushes through. To land a UI press on a real gesture, measure the fingertip and its frame on a draft render, not on the source: playback rate and trim shift it by a few frames.
+
+## Labels are not a script (alfa-agents-hero v17, 2026-12-07)
+- Loose labels per shot («Brand, pulled.», «Shots.», «Live.») read as "no script" to the team, even when every shot works. Write the on-screen text as one sentence that each shot finishes: a subject in the opening ("Your AI marketing team" → "One message."), then one verb per shot ("It reads your site." / "Builds your brand kit." / … / "You sent one message.").
+- Check each verb against the agent's real tools before using it. "Drafts replies" is true for ALFA; "answers comments" isn't, because no tool sends a reply.
+- Longer lines hit the subject. Render one still per beat and check that no line sits behind her matte (hair).
+
+## VO over generated music (alfa-agents-hero v18, 2026-12-07)
+- The ElevenLabs VO came in at −19.5 LUFS, and the music at the volume we used before (0.4) measured −19.1 LUFS, so the voice would have been buried. Duck the music about 9 dB under each phrase (4-frame ramps) and bring it back up between phrases. Measure both stems with `ebur128` before the first render.
+- A generated track that is too short can be lengthened for free. Repeat whole bars (12 beats) that start on a kick, with a 12 ms crossfade (`make_music.sh`). The beat grid holds, and the final hit moves later by exactly the length repeated.
+- To check a VO without a local Whisper, use `inspect_audio` (0 credits). It transcribes the take and compares it with the script, which also catches a stage direction read aloud. Use `silencedetect` (−38 dB, 0.18 s) for the phrase boundaries.

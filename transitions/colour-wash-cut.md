@@ -4,7 +4,7 @@ slug: "colour-wash-cut"
 type: "transition"
 fits: [social, ad, hero]
 source: "Higgsfield Genjutsu Lite — step into a video (29 s), 9.17–9.80 s: https://video.twimg.com/amplify_video/2112640616387772416/vid/avc1/1920x1080/cBcDqM1e80f0gPNQ.mp4 · page https://whatships.com/videos/higgsfield-genjutsu-lite/. Higgsfield — Gemini Omni 1.1 Flash is live (77 s), 51.27–51.67 s: https://video.twimg.com/amplify_video/2093448096311382016/vid/avc1/1920x1080/tm6lzTYZJQoIdEzn.mp4 · page https://whatships.com/videos/higgsfield-omni-1-1-flash/. Introducing Higgsfield Genjutsu Restyle (30 s), 16.85–17.4 s: https://video.twimg.com/amplify_video/2105412179881332737/vid/avc1/1920x1080/D2Md59y7AaTq6g9E.mp4 · page https://whatships.com/videos/higgsfield-genjutsu-restyle/"
-used_in: []
+used_in: [avatar6-hero]
 ---
 
 # Colour wash cut

@@ -35,4 +35,7 @@ The camera in the footage whips sideways so fast that the picture smears and ove
 - Avoid it on talking heads mid-sentence; it's for jumping between places.
 
 ## Examples
-- Reference only so far.
+- avatar6-hero v18 (`Whip` in its `Video.tsx`): rooftop → seaside terrace between two talking-to-camera outputs, so "any place" lands as a jump.
+  - Out: 0.18 s ease-in, peaking on the last frame before the cut. In: 0.26 s ease-out. Travel is 0.5 × frame width, with an x-only SVG blur up to 110 px (`<feGaussianBlur stdDeviation="110 0">`, filter region widened to x −150 % / width 400 %) and a 1.1 overscale.
+  - Big travel uncovers the frame edge. A mirrored copy of the shot (`scaleX(-1)`, placed on the uncovered side) fills it seamlessly, and under that blur nobody sees the mirror.
+  - The model clip was prompted to "finish a whip-pan and settle", but MAGI-2 didn't add a pan. Its still started mid-turn instead (hair swinging, hand rising), so the subject is moving when the whip lands, and that sells it.
